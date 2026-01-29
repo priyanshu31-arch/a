@@ -18,7 +18,7 @@ export default function CheckoutScreen() {
     const [address, setAddress] = useState(user?.address?.address || '');
     const [city, setCity] = useState(user?.address?.city || '');
     const [zip, setZip] = useState(user?.address?.postalCode || '');
-    const [paymentMethod, setPaymentMethod] = useState('card'); // card, paypal, cash_on_delivery
+    const [paymentMethod, setPaymentMethod] = useState('card'); 
     const [loading, setLoading] = useState(false);
 
     const handleOrder = async () => {

@@ -16,19 +16,19 @@ export default function HomeScreen() {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Filter/Sort State
+  
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [sortBy, setSortBy] = useState('none'); // none, priceAsc, priceDesc, nameAsc
+  const [sortBy, setSortBy] = useState('none'); 
   const [showFilters, setShowFilters] = useState(false);
 
-  // Categories (hardcoded based on seed or validated from API)
+  
   const categories = ['All', 'smartphones', 'laptops', 'audio', 'footwear', 'gaming', 'televisions', 'home-appliances'];
 
   const fetchProducts = async () => {
     setLoading(true);
     try {
-      // Fetch ALL products from seed (limit=100)
+      
       const response = await api.get('/products?limit=100');
       setProducts(response.data.data.products);
     } catch (error) {
@@ -45,18 +45,18 @@ export default function HomeScreen() {
   const filteredProducts = useMemo(() => {
     let result = [...products];
 
-    // Search
+    
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       result = result.filter(p => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
     }
 
-    // Category
+    
     if (selectedCategory !== 'All') {
       result = result.filter(p => p.category === selectedCategory);
     }
 
-    // Sort
+  
     if (sortBy === 'priceAsc') {
       result.sort((a, b) => a.price - b.price);
     } else if (sortBy === 'priceDesc') {
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   },
   header: {
     marginBottom: 16,
-    paddingHorizontal: 16, // Move padding inside to handle full width scroll
+    paddingHorizontal: 16, 
     paddingTop: 16,
   },
   topBar: {

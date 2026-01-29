@@ -25,7 +25,7 @@ export default function RootLayout() {
   }, [isAuthenticated, segments, isLoading]);
 
   if (isLoading) {
-    return null; // Or a Splash Screen
+    return null; 
   }
 
   return (

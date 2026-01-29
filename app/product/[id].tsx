@@ -62,7 +62,7 @@ export default function ProductDetails() {
     if (loading) return <View style={styles.center}><ActivityIndicator color={Colors.primary} /></View>;
     if (!product) return null;
 
-    // Use images array or fallback to thumbnail
+    
     const images = product.images && product.images.length > 0 ? product.images : [product.thumbnail];
 
     return (
